@@ -10,6 +10,18 @@
 
 ---
 
+# Task Report: Add Fissured Tongue Article
+
+**Requested:** Complete one small overnight proactive task within eight minutes.
+
+**Done:** Created `blog-fissured-tongue-east-tennessee.html`, an 800-word patient guide covering common tongue grooves, gentle cleaning, irritation, warning signs, and dental evaluation.
+
+**Build:** Static HTML site with no npm build configured. Word count, em-dash, HTML, and git diff checks passed.
+
+**Status:** COMPLETE
+
+---
+
 # Task Report: Add Salt Water Rinse Article
 
 **Requested:** Complete one small overnight proactive task within eight minutes.
