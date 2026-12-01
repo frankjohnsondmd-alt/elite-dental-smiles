@@ -10,6 +10,18 @@
 
 ---
 
+# Task Report: Add Translucent Teeth Article
+
+**Requested:** Complete one small overnight proactive task within eight minutes.
+
+**Done:** Created `blog-translucent-teeth-east-tennessee.html`, an 835-word patient guide covering normal translucency, enamel erosion, appearance changes, prevention, and treatment options.
+
+**Build:** Static HTML site with no npm build configured. Article word count, em-dash, and git diff checks passed. The repository-wide staging validator still reports two pre-existing `index.html` rating-schema errors unrelated to this article.
+
+**Status:** COMPLETE
+
+---
+
 # Task Report: Add Fissured Tongue Article
 
 **Requested:** Complete one small overnight proactive task within eight minutes.
