@@ -69,6 +69,20 @@ function entries(layer) {
   const phoneCalls = entries(env.dataLayer);
   assert.equal(phoneCalls.filter((call) => call[0] === "event" && call[1] === "phone_call_click" && call[2].office_location === "Jefferson City").length, 1);
   assert.equal(phoneCalls.filter((call) => call[0] === "event" && call[1] === "conversion" && call[2].send_to === "AW-17413230320/Ah5MCIPT7NccEPCdo-9A").length, 1);
+
+  // Ad visitors see a Google forwarding number; data-office must still name the office.
+  const swappedLink = (office) => ({
+    target: {
+      closest() {
+        return { getAttribute(name) { return name === "data-office" ? office : "tel:+18005550199"; } };
+      }
+    }
+  });
+  env.listeners.click(swappedLink("dandridge"));
+  env.listeners.click(swappedLink("jefferson-city"));
+  env.listeners.click(swappedLink(null));
+  const swappedCalls = entries(env.dataLayer).filter((call) => call[0] === "event" && call[1] === "phone_call_click").slice(-3);
+  assert.deepEqual(swappedCalls.map((call) => call[2].office_location), ["Dandridge", "Jefferson City", "Unspecified"]);
 }
 
 {
@@ -79,4 +93,4 @@ function entries(layer) {
   assert.equal(calls.filter((call) => call[0] === "config" && call[1] === "AW-17413230320").length, 1);
 }
 
-process.stdout.write("Tracking tests passed: loader reuse, Ads labels, success gate, one-use conversion, and phone-click context.\n");
+process.stdout.write("Tracking tests passed: loader reuse, Ads labels, success gate, one-use conversion, phone-click context, and swapped-number office tags.\n");

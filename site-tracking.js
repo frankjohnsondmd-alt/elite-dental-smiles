@@ -51,11 +51,20 @@
     return "Unspecified";
   }
 
+  // Google Ads call tracking swaps the visible number for ad visitors, so the
+  // office is read from data-office in the HTML before falling back to digits.
+  function officeFromLink(link) {
+    var tagged = link.getAttribute("data-office");
+    if (tagged === "dandridge") return "Dandridge";
+    if (tagged === "jefferson-city") return "Jefferson City";
+    return officeFromTelephone(link.getAttribute("href"));
+  }
+
   document.addEventListener("click", function (event) {
     var link = event.target.closest && event.target.closest('a[href^="tel:"]');
     if (!link) return;
 
-    var office = officeFromTelephone(link.getAttribute("href"));
+    var office = officeFromLink(link);
     window.gtag("event", "phone_call_click", {
       office_location: office,
       page_path: currentPath()
