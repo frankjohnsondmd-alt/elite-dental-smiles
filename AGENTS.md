@@ -21,3 +21,5 @@ Write TASK_REPORT.md IN THIS DIRECTORY (not anywhere else) with:
 2. Run build to verify
 3. git add -A && git commit -m "..." && git push
 4. Write TASK_REPORT.md HERE
+
+- Keep both `business-profile-verification` meta tags in index.html <head> (ChatGPT business profile claims for Dandridge + Jefferson City, added 2026-12-10). Do not remove.
