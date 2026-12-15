@@ -136,3 +136,63 @@
     });
   });
 })();
+
+// Patient navigation, independent of analytics.
+(function () {
+  function mount() {
+    if (document.getElementById('elite-mobile-actions') ||
+        /\/(privacy|accessibility|thank-you)(\.html)?\/?$/.test(location.pathname)) return;
+    const phone = matchMedia('(max-width: 767px)');
+    const anchor = document.querySelector('.hero-phones, .hero-actions, .loc-hero-btns, .blog-hero, .hero, main h1, h1');
+    if (!anchor) return;
+    const threshold = document.querySelector('.hero-phones') || anchor;
+    const form = document.querySelector('#request-form, #contact-form');
+    const jc = location.pathname.includes('/jefferson-city-dentist');
+    const bar = document.createElement('div');
+    bar.id = 'elite-mobile-actions';
+    bar.role = 'group';
+    bar.setAttribute('aria-label', 'Appointment options');
+    const style = document.createElement('style');
+    style.textContent = `
+      #elite-mobile-actions{display:none}
+      @media(max-width:767px){
+        #elite-mobile-actions.active{position:fixed;inset:auto 0 0;z-index:990;display:flex;gap:9px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,0px));background:white;box-shadow:0 -3px 18px #082d5120}
+        #elite-mobile-actions a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:24px;border:1.5px solid #105d90;gap:7px;font:600 clamp(13px,3.9vw,15px)/1.2 Outfit,sans-serif;text-align:center;text-decoration:none;background:white;color:#105d90;width:33%}
+        #elite-mobile-actions a+a{flex:1;background:#105d90;color:white}
+        #elite-mobile-actions svg{flex:none}
+        body:has(#elite-mobile-actions.active)::after{content:"";display:block;height:calc(64px + env(safe-area-inset-bottom,0px))}
+      }`;
+    document.head.append(style);
+    function link(label, url, paths) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg>';
+      a.append(label);
+      bar.append(a);
+      return a;
+    }
+    const call = link('Call Us', jc ? 'tel:+18654758331' : 'tel:+18653975422', '<path d="M3 3h5l2 5-3 3q2 4 6 6l3-3 5 2v5C11 22 2 13 3 3Z"/>');
+    call.dataset.office = jc ? 'jefferson-city' : 'dandridge';
+    call.setAttribute('aria-label', jc ? 'Call us in Jefferson City' : 'Call us in Dandridge');
+    link('Request Appointment', form ? '#' + form.id : '/#contact-form', '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>');
+    document.body.append(bar);
+    function refresh() {
+      const box = form && form.getBoundingClientRect();
+      bar.classList.toggle('active', phone.matches && threshold.getBoundingClientRect().bottom <= 0 &&
+        !(box && box.top < innerHeight && box.bottom > 0));
+    }
+    let queued = false;
+    function schedule() {
+      if (queued || !phone.matches) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; refresh(); });
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', refresh);
+    phone.addEventListener('change', refresh);
+    refresh();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();

@@ -25,3 +25,9 @@ Requested: repair Contact links, remove crane, move local invitations up; bottom
 Done: blog-iv-sedation-dentistry-east-tennessee.html, blog-nitrous-oxide-sedation-east-tennessee.html, dental-implants.html, blog-swollen-lymph-node-jaw-tooth-infection-east-tennessee.html, blog-tooth-broke-off-at-gum-line-east-tennessee.html, TASK_REPORT.md.
 Build: static HTML; git diff --check and mobile rendering checks passed.
 Status: COMPLETE
+
+## Mobile appointment bar
+Requested: publish scroll-triggered mobile call and request actions.
+Done: site-tracking.js and TASK_REPORT.md. Preserved Dandridge emergency/implant routing.
+Build: node --check, git diff --check, seven Chrome page checks passed.
+Status: COMPLETE
