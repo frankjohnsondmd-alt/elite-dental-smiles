@@ -19,3 +19,9 @@
 **Build:** Static HTML site with no npm build configured. Word count, em-dash, HTML, and git diff checks passed.
 
 **Status:** COMPLETE
+
+## 2026-12-14 — Dandridge patient links
+Requested: repair Contact links, remove crane, move local invitations up; bottom bar preview only.
+Done: blog-iv-sedation-dentistry-east-tennessee.html, blog-nitrous-oxide-sedation-east-tennessee.html, dental-implants.html, blog-swollen-lymph-node-jaw-tooth-infection-east-tennessee.html, blog-tooth-broke-off-at-gum-line-east-tennessee.html, TASK_REPORT.md.
+Build: static HTML; git diff --check and mobile rendering checks passed.
+Status: COMPLETE
